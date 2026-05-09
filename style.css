@@ -1,0 +1,59 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+    overflow: hidden;
+    font-family: 'Press+Start+2P', cursive;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+#airplane {
+    position: absolute;
+    width: 100px; /* Chỉnh kích thước tùy ý */
+    top: 20%;
+    left: -150px;
+    z-index: 10;
+}
+
+#gift {
+    position: absolute;
+    width: 50px;
+    display: none;
+    z-index: 5;
+}
+
+#card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 320px;
+    background-color: #ffdae0; /* Hồng nhạt */
+    border: 6px solid #fff;
+    padding: 20px;
+    text-align: center;
+    color: #ff4081;
+    box-shadow: 0 0 0 6px #000, 12px 12px 0px rgba(255,255,255,0.1);
+    z-index: 8;
+    image-rendering: pixelated;
+}
+
+#card h3 { font-size: 18px; margin-bottom: 10px; }
+#card p { font-size: 10px; line-height: 1.8; }
+
+/* Class cho hoa và máy bay giấy nổ ra */
+.particle {
+    position: absolute;
+    pointer-events: none;
+    z-index: 9;
+}
+
+.paper-plane-mini {
+    width: 30px;
+    image-rendering: pixelated;
+}

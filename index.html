@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>You And Me - Realistic Pixel Clouds</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            margin: 0; 
+            background: #5c94fc; 
+            overflow: hidden; 
+            font-family: 'Press+Start+2P', cursive; 
+        }
+
+        /* --- BACKGROUND MARIO --- */
+        #ground {
+            position: absolute; bottom: 0; width: 100%; height: 100px;
+            background: linear-gradient(to bottom, #4ea33b 20%, #73bf44 20%, #73bf44 30%, #8c5e35 30%);
+            z-index: 2;
+            box-shadow: inset 0 10px 0 #2d5e21;
+        }
+
+        /* Đám mây Pixel "Chân thật" (Layered shadow) */
+        .cloud {
+            position: absolute;
+            width: 100px; height: 30px;
+            background: #fff;
+            z-index: 1;
+            /* Tạo khối cho mây bằng box-shadow */
+            box-shadow: 
+                20px -20px 0 0 #fff, 40px -20px 0 0 #fff, 60px -20px 0 0 #fff, 80px 0 0 0 #fff,
+                /* Đổ bóng xám phía dưới mây cho thật */
+                0 4px 0 0 #dcdcdc, 20px 4px 0 0 #dcdcdc, 40px 4px 0 0 #dcdcdc, 60px 4px 0 0 #dcdcdc, 80px 4px 0 0 #dcdcdc;
+            animation: cloudMove linear infinite;
+        }
+
+        @keyframes cloudMove {
+            from { left: -200px; }
+            to { left: 110vw; }
+        }
+
+        /* --- HỘP QUÀ --- */
+        #gift {
+            position: absolute; 
+            width: 50px; height: 50px;
+            background: #f7d018; 
+            display: none; z-index: 10;
+            box-shadow: inset -4px -4px 0 0 #b07000, inset 4px 4px 0 0 #ffffff, 0 0 0 4px #000000;
+            transition: transform 0.15s;
+        }
+        #gift::after { content: "?"; position: absolute; width: 100%; text-align: center; top: 6px; font-size: 32px; color: #000; font-weight: bold; }
+
+        /* --- THIỆP HỒNG (CHỮ TO HƠN) --- */
+        #card {
+            position: absolute; top: 50%; left: 50%; 
+            transform: translate(-50%, 100%) scale(0); 
+            width: 420px; 
+            background: #ffc0cb; 
+            border: 8px solid #fff;
+            padding: 40px 20px;
+            text-align: center; 
+            color: #d81b60;
+            box-shadow: 0 0 0 6px #000, 20px 20px 0 rgba(0,0,0,0.2); 
+            z-index: 20; opacity: 0;
+            transition: all 2s cubic-bezier(0.2, 0.8, 0.2, 1.1); 
+        }
+
+        #card h3 {
+            font-size: 26px; /* Tiêu đề to rõ */
+            margin-bottom: 25px;
+            text-shadow: 3px 3px 0px #fff;
+            letter-spacing: 2px;
+        }
+
+        #card p {
+            font-size: 17px; /* Chữ dưới to hơn bản cũ (14px -> 17px) */
+            line-height: 1.8;
+            margin: 0;
+            color: #b01040; /* Màu đậm hơn tí cho dễ đọc */
+        }
+
+        /* --- HIỆU ỨNG TIM --- */
+        .pixel-heart {
+            position: absolute; width: 4px; height: 4px; z-index: 30;
+            box-shadow: 8px 0 #000, 12px 0 #000, 24px 0 #000, 28px 0 #000, 4px 4px #000, 8px 4px #ff0000, 12px 4px #ff0000, 16px 4px #000, 20px 4px #000, 24px 4px #ff0000, 28px 4px #ff0000, 32px 4px #000, 0px 8px #000, 4px 8px #ff0000, 8px 8px #ff0000, 12px 8px #ff0000, 16px 8px #ff0000, 20px 8px #ff0000, 24px 8px #ff0000, 28px 8px #ff0000, 32px 8px #ff0000, 36px 8px #000, 0px 12px #000, 4px 12px #ff0000, 8px 12px #ff0000, 12px 12px #ff0000, 16px 12px #ff0000, 20px 12px #ff0000, 24px 12px #fff, 28px 12px #fff, 32px 12px #ff0000, 36px 12px #000, 0px 16px #000, 4px 16px #ff0000, 8px 16px #ff0000, 12px 16px #ff0000, 16px 16px #ff0000, 20px 16px #ff0000, 24px 16px #fff, 28px 16px #ff0000, 32px 16px #ff0000, 36px 16px #000, 4px 20px #000, 8px 20px #ff0000, 12px 20px #ff0000, 16px 20px #ff0000, 20px 20px #ff0000, 24px 20px #ff0000, 28px 20px #ff0000, 32px 20px #000, 8px 24px #000, 12px 24px #ff0000, 16px 24px #ff0000, 20px 24px #ff0000, 24px 24px #ff0000, 28px 24px #000, 12px 28px #000, 16px 28px #ff0000, 20px 28px #ff0000, 24px 28px #000, 16px 32px #000, 20px 32px #000;
+        }
+
+        #airplane {
+            position: absolute; width: 10px; height: 10px; top: 20%; left: -250px; z-index: 10;
+            box-shadow: 0px 0 #fff, 10px 0 #fff, 20px 0 #fff, 30px 0 #fff, 40px 0 #fff, 50px 0 #fff, 60px 0 #fff, 70px 0 #fff, -10px 10px #fff, 0px 10px #fff, 10px 10px #fff, 20px 10px #fff, 30px 10px #fff, 40px 10px #fff, 50px 10px #fff, 60px 10px #fff, 70px 10px #fff, 80px 10px #fff, 90px 10px #0055A4, 100px 10px #0055A4, -10px 0 #0055A4, -20px 0 #0055A4, -10px -10px #0055A4, -20px -10px #0055A4, -20px -20px #0055A4, 20px 10px #666, 40px 10px #666, 60px 10px #666, 20px 20px #ccc, 30px 20px #ccc, 40px 20px #ccc, 50px 20px #ccc, 60px 20px #ccc, 70px 20px #ccc;
+        }
+    </style>
+</head>
+<body>
+
+<div id="ground"></div>
+<!-- 4 Đám mây với độ cao và tốc độ khác nhau -->
+<div class="cloud" style="top: 10%; animation-duration: 30s;"></div>
+<div class="cloud" style="top: 25%; animation-duration: 45s; animation-delay: -10s;"></div>
+<div class="cloud" style="top: 15%; animation-duration: 38s; animation-delay: -25s;"></div>
+<div class="cloud" style="top: 30%; animation-duration: 55s; animation-delay: -5s;"></div>
+
+<div id="container">
+    <div id="airplane"></div>
+    <div id="gift"></div>
+    <div id="card">
+        <h3>Try Your Best !</h3>
+        <p>The stars don't shine without darkness.
+<br>Promises and Actions<br>보고 싶어요</p>
+    </div>
+</div>
+
+<script>
+    const plane = document.getElementById('airplane');
+    const gift = document.getElementById('gift');
+    const card = document.getElementById('card');
+    const container = document.getElementById('container');
+
+    let planeX = -250;
+    let isDropped = false;
+
+    function movePlane() {
+        planeX += 3;
+        plane.style.left = planeX + 'px';
+        if (!isDropped && planeX > window.innerWidth / 2 - 100) {
+            isDropped = true;
+            dropGift(planeX + 50, window.innerHeight * 0.2);
+        }
+        if (planeX < window.innerWidth + 400) requestAnimationFrame(movePlane);
+    }
+
+    function dropGift(x, y) {
+        gift.style.display = 'block';
+        gift.style.left = x + 'px';
+        gift.style.top = y + 'px';
+        let currY = y;
+        const targetY = window.innerHeight / 2;
+        const gravity = setInterval(() => {
+            currY += 4;
+            gift.style.top = currY + 'px';
+            if (currY >= targetY) {
+                clearInterval(gravity);
+                marioPopEffect();
+            }
+        }, 20);
+    }
+
+    function marioPopEffect() {
+        gift.style.transform = "translateY(-20px)";
+        setTimeout(() => {
+            gift.style.display = 'none'; 
+            card.style.opacity = "1";
+            card.style.transform = "translate(-50%, -50%) scale(1)";
+            setTimeout(() => {
+                for (let i = 0; i < 8; i++) createHeart();
+            }, 1800);
+        }, 150);
+    }
+
+    function createHeart() {
+        const item = document.createElement('div');
+        item.className = 'pixel-heart';
+        container.appendChild(item);
+        let angle = Math.random() * Math.PI * 2;
+        const rx = 180 + Math.random() * 60;
+        const ry = 100 + Math.random() * 60;
+        const speed = 0.005 + Math.random() * 0.005;
+
+        function orbit() {
+            angle += speed;
+            item.style.left = (window.innerWidth / 2 + Math.cos(angle) * rx - 20) + 'px';
+            item.style.top = (window.innerHeight / 2 + Math.sin(angle) * ry - 20) + 'px';
+            requestAnimationFrame(orbit);
+        }
+        orbit();
+    }
+
+    movePlane();
+</script>
+</body>
+</html>
