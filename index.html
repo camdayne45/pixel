@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <title>You And Me - Realistic Pixel Clouds</title>
+    <title>You And Me - Orange Shark Pixel</title>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <style>
         body { 
@@ -12,7 +12,6 @@
             font-family: 'Press+Start+2P', cursive; 
         }
 
-        /* --- BACKGROUND MARIO --- */
         #ground {
             position: absolute; bottom: 0; width: 100%; height: 100px;
             background: linear-gradient(to bottom, #4ea33b 20%, #73bf44 20%, #73bf44 30%, #8c5e35 30%);
@@ -20,16 +19,15 @@
             box-shadow: inset 0 10px 0 #2d5e21;
         }
 
-        /* Đám mây Pixel "Chân thật" (Layered shadow) */
         .cloud {
             position: absolute;
             width: 100px; height: 30px;
             background: #fff;
             z-index: 1;
-            /* Tạo khối cho mây bằng box-shadow */
+    
             box-shadow: 
                 20px -20px 0 0 #fff, 40px -20px 0 0 #fff, 60px -20px 0 0 #fff, 80px 0 0 0 #fff,
-                /* Đổ bóng xám phía dưới mây cho thật */
+        
                 0 4px 0 0 #dcdcdc, 20px 4px 0 0 #dcdcdc, 40px 4px 0 0 #dcdcdc, 60px 4px 0 0 #dcdcdc, 80px 4px 0 0 #dcdcdc;
             animation: cloudMove linear infinite;
         }
@@ -39,7 +37,6 @@
             to { left: 110vw; }
         }
 
-        /* --- HỘP QUÀ --- */
         #gift {
             position: absolute; 
             width: 50px; height: 50px;
@@ -50,7 +47,6 @@
         }
         #gift::after { content: "?"; position: absolute; width: 100%; text-align: center; top: 6px; font-size: 32px; color: #000; font-weight: bold; }
 
-        /* --- THIỆP HỒNG (CHỮ TO HƠN) --- */
         #card {
             position: absolute; top: 50%; left: 50%; 
             transform: translate(-50%, 100%) scale(0); 
@@ -73,13 +69,13 @@
         }
 
         #card p {
-            font-size: 17px; /* Chữ dưới to hơn bản cũ (14px -> 17px) */
+            font-size: 17px; 
             line-height: 1.8;
             margin: 0;
-            color: #b01040; /* Màu đậm hơn tí cho dễ đọc */
+            color: #b01040;
         }
 
-        /* --- HIỆU ỨNG TIM --- */
+
         .pixel-heart {
             position: absolute; width: 4px; height: 4px; z-index: 30;
             box-shadow: 8px 0 #000, 12px 0 #000, 24px 0 #000, 28px 0 #000, 4px 4px #000, 8px 4px #ff0000, 12px 4px #ff0000, 16px 4px #000, 20px 4px #000, 24px 4px #ff0000, 28px 4px #ff0000, 32px 4px #000, 0px 8px #000, 4px 8px #ff0000, 8px 8px #ff0000, 12px 8px #ff0000, 16px 8px #ff0000, 20px 8px #ff0000, 24px 8px #ff0000, 28px 8px #ff0000, 32px 8px #ff0000, 36px 8px #000, 0px 12px #000, 4px 12px #ff0000, 8px 12px #ff0000, 12px 12px #ff0000, 16px 12px #ff0000, 20px 12px #ff0000, 24px 12px #fff, 28px 12px #fff, 32px 12px #ff0000, 36px 12px #000, 0px 16px #000, 4px 16px #ff0000, 8px 16px #ff0000, 12px 16px #ff0000, 16px 16px #ff0000, 20px 16px #ff0000, 24px 16px #fff, 28px 16px #ff0000, 32px 16px #ff0000, 36px 16px #000, 4px 20px #000, 8px 20px #ff0000, 12px 20px #ff0000, 16px 20px #ff0000, 20px 20px #ff0000, 24px 20px #ff0000, 28px 20px #ff0000, 32px 20px #000, 8px 24px #000, 12px 24px #ff0000, 16px 24px #ff0000, 20px 24px #ff0000, 24px 24px #ff0000, 28px 24px #000, 12px 28px #000, 16px 28px #ff0000, 20px 28px #ff0000, 24px 28px #000, 16px 32px #000, 20px 32px #000;
@@ -94,7 +90,6 @@
 <body>
 
 <div id="ground"></div>
-<!-- 4 Đám mây với độ cao và tốc độ khác nhau -->
 <div class="cloud" style="top: 10%; animation-duration: 30s;"></div>
 <div class="cloud" style="top: 25%; animation-duration: 45s; animation-delay: -10s;"></div>
 <div class="cloud" style="top: 15%; animation-duration: 38s; animation-delay: -25s;"></div>
